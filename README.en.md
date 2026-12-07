@@ -33,8 +33,20 @@ python local_server.pyw
 3. Click **Start server**.
 4. Open the site in browser.
 
+## Dependencies (important)
+- A Next.js project needs a `node_modules` folder in the project folder.
+- **Install dependencies** runs `npm install` / `npm ci` / `pnpm install` in the selected project folder (internet and Node.js/npm required).
+- **Copy node_modules** is an offline option: select a source that already contains a ready `node_modules` folder (or the `node_modules` folder itself), and the launcher copies it into the project.
+- Do not select a random folder without `node_modules` as source, and do not copy dependencies into `node_modules` itself — source must be a folder containing `node_modules`, or the `node_modules` folder.
+- If installation fails:
+  1. Install Node.js LTS: https://nodejs.org/ (Windows Installer `.msi` or ZIP).
+  2. Check in terminal: `node -v` and `npm -v`.
+  3. Open the project folder in launcher and click **Install dependencies**.
+  4. If there is no internet — copy ready `node_modules` from another working copy of the same project (same OS/Node version) using **Copy node_modules**.
+  5. For portable setup, put Node.js into `node\` next to the launcher (see section below).
+
 ## Common issues
-- **No `node_modules` / Next.js does not start** — click **Install dependencies** and wait for exit code 0.
+- **No `node_modules` / Next.js does not start** — click **Install dependencies** or **Copy node_modules**.
 - **npm shows `fund`/`vulnerabilities`** — this is not an install error; exit code 0 means success.
 - **`pnpm-lock.yaml` exists but pnpm is not installed** — launcher warns and can use npm fallback.
 - **Port is busy** — change port, click **Stop old servers**, or use **Check port/Node**.
