@@ -19,9 +19,19 @@ Local launcher for running websites on Windows (Next.js and static folders).
 - Clear `.next`, open terminal in project folder, save/copy log.
 - Dark UI, RU/EN interface, single-instance app.
 
-## Run
-- Ready exe: `EptalLauncher-Next.exe`
-- From source (Python 3.9+ with Tkinter required):
+## Download and run (GitHub Release)
+1. Download `Eptal-Launcher-Next-v0.68.zip` from Releases.
+2. Unpack it to a normal folder.
+3. Run `EptalLauncher-Next.exe`.
+
+The package already includes `node/` (portable Node.js), so separate Node.js installation is usually not required.
+
+To run a Next.js site you also need the site project folder and its dependencies (`node_modules`):
+- click **Install dependencies** in the launcher (internet required);
+- or download `node_modules.zip` from the release and unpack `node_modules` into the site folder.
+
+## Run from source
+Python 3.9+ with Tkinter is required:
 
 ```bat
 python local_server.pyw
