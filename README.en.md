@@ -34,6 +34,8 @@ python local_server.pyw
 4. Open the site in browser.
 
 ## Dependencies (important)
+> These dependencies are needed to run and view the site in a browser (locally via launcher/Next.js).
+
 - A Next.js project needs a `node_modules` folder in the project folder.
 - **Install dependencies** runs `npm install` / `npm ci` / `pnpm install` in the selected project folder (internet and Node.js/npm required).
 - **Copy node_modules** is an offline option: select a source that already contains a ready `node_modules` folder (or the `node_modules` folder itself), and the launcher copies it into the project.
