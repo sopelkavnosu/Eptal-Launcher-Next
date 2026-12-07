@@ -57,15 +57,39 @@ python local_server.pyw
   4. If there is no internet — copy ready `node_modules` from another working copy of the same project (same OS/Node version) using **Copy node_modules**.
   5. For portable setup, put Node.js into `node\` next to the launcher (see section below).
 
-## Common issues
-- **No `node_modules` / Next.js does not start** — click **Install dependencies** or **Copy node_modules**.
-- **npm shows `fund`/`vulnerabilities`** — this is not an install error; exit code 0 means success.
-- **`pnpm-lock.yaml` exists but pnpm is not installed** — launcher warns and can use npm fallback.
-- **Port is busy** — change port, click **Stop old servers**, or use **Check port/Node**.
-- **Site does not open** — check the folder (`package.json` for Next.js or `index.html` for static) and see console.
-- **Install takes long** — internet is required; process can be cancelled.
-- **Need LAN access** — set host to `0.0.0.0`; use **Copy LAN URL**.
-- **Antivirus blocks exe** — run from source (`python local_server.pyw`).
+## Problems and quick fixes
+
+### Launcher startup
+- **Windows SmartScreen / antivirus blocks exe** — click "More info" → "Run anyway" (if you trust the file), or run from source: `python local_server.pyw`.
+- **Launcher does not open after double click** — do not run it from inside the ZIP; unpack the archive to a normal folder first (e.g. `C:\Eptal-Launcher-Next` or `D:\Eptal-Launcher-Next`).
+- **Second instance does not open** — this is expected: launcher allows only one running instance. Close the already running launcher or end `EptalLauncher-Next.exe` in Task Manager.
+- **Required files are missing after unpacking** — download `Eptal-Launcher-Next-v0.68.zip` from Releases (not only `node_modules.zip`).
+
+### Site folder / project
+- **Wrong folder selected** — for Next.js select the project root containing `package.json` (usually with `src/`, `app/`, `public/`). For a plain site select folder with `index.html`.
+- **Launcher says not Next.js / site not found** — make sure you selected project root, not `src`, not `node_modules`, and not an archive.
+- **Copied/release site does not run** — make sure the site folder is fully unpacked and path is normal (avoid very long paths).
+
+### Dependencies (node_modules)
+- **No `node_modules` / Next.js does not start** — click **Install dependencies** or **Copy node_modules** / use `node_modules.zip` from release.
+- **`npm install` fails (no internet)** — download `node_modules.zip` from release and unpack `node_modules` into the site project root.
+- **`npm install` gives an error** — check console: common reasons are no internet, proxy/network block, permissions, locked files. Try running launcher from a normal writable folder (not `Program Files`) and retry.
+- **npm shows `fund`/`vulnerabilities`** — not an install error. Success means finished with exit code `0`.
+- **`pnpm-lock.yaml` exists but pnpm is not installed** — launcher warns and may fallback to npm. If project strictly requires pnpm, install pnpm or use ready `node_modules`.
+- **Copy node_modules cannot find source** — select either the `node_modules` folder itself, or a folder that contains it.
+- **Copied dependencies do not work** — `node_modules` must match this project and your OS/Node version. The safest option is **Install dependencies**.
+
+### Server / browser / port
+- **Port is busy** — use **Check port/Node** or **Next free port**, or set port manually.
+- **Site does not open in browser** — make sure server is running (green status), then click **Open in browser** or **Copy URL**.
+- **Page opens but site is blank/errors** — check launcher console and browser console (F12). For Next.js make sure dependencies are installed.
+- **Need LAN access from another device** — set host to `0.0.0.0`, restart server, use **Copy LAN URL**. Windows Firewall may ask for permission.
+- **LAN URL does not open from phone/another PC** — devices must be in the same network; check firewall and correct IP.
+
+### Build / Node.js
+- **Next.js does not start, Node.js not found** — full launcher package includes `node/`; if using separate exe/source, install Node.js LTS or put portable Node.js into `node\` next to launcher.
+- **Build fails** — check dependencies, console errors and Node.js version. For cache issues try **Clear .next**.
+- **Antivirus interferes with npm/node** — add project/launcher folder to exclusions or use a trusted folder.
 
 ## Node.js (for Next.js mode)
 `node/` folder is not stored in Git (it's large). Next.js projects need Node.js in one of these ways:
