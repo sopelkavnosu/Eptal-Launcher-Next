@@ -133,6 +133,10 @@ build.bat
 - `settings.json` — локальные настройки (создаётся автоматически, в git не коммитится).
 - `CHANGELOG.md` — история изменений.
 
+## Поддержка / Связь
+- Если что-то не запускается или возникла ошибка — пишите в [Issues](https://github.com/sopelkavnosu/Eptal-Launcher-Next/issues).
+- Постараюсь быстро помочь и подсказать решение.
+
 ## Автор
 - GitHub: [sopelkavnosu](https://github.com/sopelkavnosu)
 

@@ -133,6 +133,10 @@ Details: `BUILD.md`.
 - `settings.json` — local settings (created automatically, not committed).
 - `CHANGELOG.md` — changelog.
 
+## Support / Contact
+- If something does not start or you get an error, open an [Issue](https://github.com/sopelkavnosu/Eptal-Launcher-Next/issues).
+- I can help quickly and suggest a fix.
+
 ## Author
 - GitHub: [sopelkavnosu](https://github.com/sopelkavnosu)
 
