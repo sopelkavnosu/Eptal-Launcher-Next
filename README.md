@@ -1,61 +1,61 @@
 # Eptal-Launcher-Next
 
-<p><a href="README.md"><img src="https://img.shields.io/badge/lang-English-blue" alt="English"></a> <a href="README.ru.md"><img src="https://img.shields.io/badge/lang-Русский-lightgrey" alt="Русский"></a></p>
+<p><a href="README.en.md"><img src="https://img.shields.io/badge/lang-English-lightgrey" alt="English"></a> <a href="README.md"><img src="https://img.shields.io/badge/lang-Русский-blue" alt="Русский"></a></p>
 
-Local launcher for running websites on Windows (Next.js and static folders).
+Локальный лаунчер для запуска сайтов на Windows (Next.js и статические папки).
 
-![Eptal-Launcher-Next EN](docs/screenshot-en.png)
+![Eptal-Launcher-Next RU](docs/screenshot-ru.png)
 
-## Features
-- Run a Next.js project (`next dev`) or a static folder.
-- Install dependencies (`npm install` / `pnpm install` / `npm ci`) with auto/selected package manager (`auto` / `npm` / `pnpm`) and cancel support.
-- Offline copy of a ready `node_modules` folder from another source into the project.
-- Delete `node_modules` in the selected project (with confirmation).
-- Build project (`npm/pnpm run build`) from the launcher.
-- Environment/port check, next free port selection, copy URL/LAN URL, open LAN URL in browser.
-- Left action panel grouped into Project / Server / Service with `?` help buttons.
-- Folder history, folder presets, project type detection, templates from `kit/`.
-- Settings: IP/host, port, auto-open browser, auto-start project, settings export/import.
-- Clear `.next`, open terminal in project folder, save/copy log.
-- Dark UI, RU/EN interface, single-instance app.
+## Возможности
+- Запуск Next.js-проекта (`next dev`) или статической папки.
+- Установка зависимостей (`npm install`/`pnpm install`/`npm ci`) с автоопределением/выбором менеджера (auto/npm/pnpm) и возможностью отмены.
+- Офлайн-копирование готовой папки `node_modules` из другого источника в проект.
+- Удаление `node_modules` в выбранном проекте (с подтверждением).
+- Сборка проекта (`npm/pnpm run build`) из лаунчера.
+- Проверка окружения/порта, подбор следующего свободного порта, копирование URL/LAN URL, открытие LAN URL в браузере.
+- Левая панель действий с группами «Проект / Сервер / Сервис» и `?`-подсказками.
+- История папок, пресеты папок, определение типа проекта, шаблоны из `kit/`.
+- Настройки: IP/хост, порт, автооткрытие браузера, автозапуск проекта, экспорт/импорт настроек.
+- Очистка `.next`, открытие терминала в папке проекта, сохранение/копирование лога.
+- Тёмный интерфейс, RU/EN, один экземпляр приложения.
 
-## Run
-- Ready exe: `EptalLauncher-Next.exe`
-- From source (Python 3.9+ with Tkinter required):
+## Запуск
+- Готовый exe: `EptalLauncher-Next.exe`
+- Из исходника (нужен Python 3.9+ с Tkinter):
 
 ```bat
 python local_server.pyw
 ```
 
-## How to use
-1. Select a site folder.
-2. For a Next.js project without `node_modules`, click **Install dependencies** or **Copy node_modules**.
-3. Click **Start server**.
-4. Open the site in browser.
+## Порядок работы
+1. Выберите папку сайта.
+2. Для Next.js-проекта без `node_modules` нажмите «Установить зависимости» или «Скопировать node_modules».
+3. Нажмите «Запустить сервер».
+4. Откройте сайт в браузере.
 
-## Common issues
-- **No `node_modules` / Next.js does not start** — click **Install dependencies** and wait for exit code 0.
-- **npm shows `fund`/`vulnerabilities`** — this is not an install error; exit code 0 means success.
-- **`pnpm-lock.yaml` exists but pnpm is not installed** — launcher warns and can use npm fallback.
-- **Port is busy** — change port, click **Stop old servers**, or use **Check port/Node**.
-- **Site does not open** — check the folder (`package.json` for Next.js or `index.html` for static) and see console.
-- **Install takes long** — internet is required; process can be cancelled.
-- **Need LAN access** — set host to `0.0.0.0`; use **Copy LAN URL**.
-- **Antivirus blocks exe** — run from source (`python local_server.pyw`).
+## Частые проблемы
+- **Нет `node_modules` / Next.js не стартует** — нажмите «Установить зависимости» и дождитесь завершения (код 0).
+- **npm пишет про `fund`/`vulnerabilities`** — это не ошибка установки; важен код завершения 0.
+- **Есть `pnpm-lock.yaml`, но pnpm не установлен** — лаунчер предупредит и может использовать npm (если выбран fallback).
+- **Порт занят** — смените порт, нажмите «Остановить старые серверы» или используйте «Проверить порт/Node».
+- **Сайт не открывается** — проверьте папку (`package.json` для Next.js или `index.html` для статики) и смотрите консоль.
+- **Установка долго идёт** — нужна интернет-связь; процесс можно отменить.
+- **Нужен доступ из LAN** — укажите хост `0.0.0.0`; используйте «Копировать LAN URL».
+- **Антивирус блокирует exe** — используйте запуск из исходника (`python local_server.pyw`).
 
-## Node.js (for Next.js mode)
-`node/` folder is not stored in Git (it's large). Next.js projects need Node.js in one of these ways:
+## Node.js (для режима Next.js)
+Папка `node/` в Git не хранится (она большая). Для запуска Next.js-проектов нужен Node.js одним из способов:
 
-### Option A (simpler): system Node.js
-1. Download Node.js LTS for Windows: https://nodejs.org/
-2. Install it.
-3. Check: `node -v` and `npm -v`.
+### Вариант A (проще): системный Node.js
+1. Скачайте LTS-версию Node.js для Windows: https://nodejs.org/
+2. Установите её.
+3. Проверьте: `node -v` и `npm -v`.
 
-### Option B: portable Node.js next to launcher
-1. Open https://nodejs.org/en/download
-2. Download **Windows Binary (.zip)** (usually x64).
-3. Unpack and rename the folder to `node`.
-4. Put `node` next to `EptalLauncher-Next.exe`.
+### Вариант B: portable Node.js рядом с лаунчером
+1. Откройте https://nodejs.org/en/download
+2. Скачайте **Windows Binary (.zip)** (обычно x64).
+3. Распакуйте архив и переименуйте папку в `node`.
+4. Положите `node` рядом с `EptalLauncher-Next.exe`.
 
 ```text
 Eptal-Launcher-Next\
@@ -67,26 +67,26 @@ Eptal-Launcher-Next\
     npx.cmd
 ```
 
-## Build exe
-Requires Python + PyInstaller (portable `python\` next to project or system Python).
+## Сборка exe
+Нужен Python + PyInstaller (portable `python\` рядом с проектом или системный Python).
 
 ```bat
 build.bat
 ```
 
-Details: `BUILD.md`.
+Подробности: `BUILD.md`.
 
-## Structure
-- `local_server.pyw` — launcher source code.
-- `build.bat` — exe build script.
-- `icon.ico` — icon.
-- `kit/` — site templates.
-- `node/` — portable Node.js (not included in git).
-- `settings.json` — local settings (created automatically, not committed).
-- `CHANGELOG.md` — changelog.
+## Структура
+- `local_server.pyw` — исходный код лаунчера.
+- `build.bat` — сборка exe.
+- `icon.ico` — иконка.
+- `kit/` — шаблоны сайтов.
+- `node/` — portable Node.js (в git не входит).
+- `settings.json` — локальные настройки (создаётся автоматически, в git не коммитится).
+- `CHANGELOG.md` — история изменений.
 
-## Author
+## Автор
 - GitHub: [sopelkavnosu](https://github.com/sopelkavnosu)
 
-## License
+## Лицензия
 MIT (`LICENSE`).
